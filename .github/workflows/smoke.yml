@@ -1,0 +1,21 @@
+name: Homebrew smoke test
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: macos-latest
+    steps:
+      - name: Install and test Hookline
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: |
+          brew trust --formula DJJW26/tap/hookline
+          brew install DJJW26/tap/hookline
+          brew test DJJW26/tap/hookline
+          hookline --version
